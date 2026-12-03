@@ -1,58 +1,264 @@
-# Salesforce DX Project
+# MediBook 360 – Hospital Appointment, Patient Care & Billing Management System
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+## Project Overview
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+MediBook 360 is a Salesforce-based hospital management solution designed to streamline hospital operations, patient appointments, doctor schedules, clinical records, laboratory orders, and billing processes.
 
-## Prerequisites
+The system provides a centralized platform for managing hospital information and improving coordination between front desk staff, clinical staff, and hospital administrators.
 
-Before you start, make sure you have:
+## Problem Statement
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+Traditional hospital management processes often depend on paper records, spreadsheets, and manual communication. These practices can cause appointment scheduling conflicts, delays in patient follow-ups, difficulty accessing laboratory results, billing errors, and challenges in protecting confidential patient information.
+
+MediBook 360 addresses these problems by using Salesforce CRM capabilities to centralize hospital data, automate important workflows, improve access control, and provide management reports.
+
+## Project Objectives
+
+- Centralize hospital, department, doctor, and patient information.
+- Manage doctor schedules and patient appointments.
+- Prevent overlapping appointments for the same doctor.
+- Maintain consultation notes and clinical information.
+- Manage laboratory tests and lab orders.
+- Generate and track invoices and payments.
+- Protect confidential information through Salesforce security.
+- Automate appointment and laboratory processes.
+- Provide reports and dashboards for hospital management.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Salesforce Lightning Experience | User interface |
+| Salesforce CRM | Data and process management |
+| Custom Objects and Fields | Hospital data model |
+| Salesforce Flow Builder | Process automation |
+| Apex | Custom business logic |
+| Apex Triggers | Appointment validation |
+| SOQL | Salesforce data queries |
+| Salesforce Reports | Operational reporting |
+| Salesforce Dashboards | Management insights |
+| VS Code | Development environment |
+| Salesforce CLI | Deployment and testing |
+| Git and GitHub | Version control and project hosting |
+
+## Salesforce Data Model
+
+The project uses custom Salesforce objects and standard Contact records for patient information.
+
+### Main Objects
+
+1. Hospital
+2. Department
+3. Doctor
+4. Doctor Schedule
+5. Appointment
+6. Consultation Note
+7. Lab Test
+8. Lab Order
+9. Invoice
+10. Invoice Line
+11. Payment
+12. Contact – used for patient records
+
+### Key Relationships
+
+- Hospital → Department
+- Department → Doctor
+- Doctor → Doctor Schedule
+- Contact (Patient) → Appointment
+- Doctor → Appointment
+- Appointment → Consultation Note
+- Appointment → Lab Order
+- Lab Test → Lab Order
+- Contact (Patient) → Invoice
+- Invoice → Invoice Line
+- Invoice → Payment
+
+The relationships use lookup and master-detail fields according to the data ownership and access requirements.
+
+## Main Features
+
+### 1. Hospital and Department Management
+- Maintain hospital information.
+- Manage departments and department heads.
+- Associate doctors with departments.
+
+### 2. Doctor and Schedule Management
+- Maintain doctor profiles and specializations.
+- Store doctor availability and consultation schedules.
+- Associate schedules with doctors and hospitals.
+
+### 3. Appointment Management
+- Create and manage patient appointments.
+- Associate appointments with patients, doctors, departments, and hospitals.
+- Track appointment status and booking details.
+- Prevent overlapping appointments for the same doctor using Apex.
+
+### 4. Consultation Management
+- Maintain consultation notes.
+- Store symptoms, diagnosis, treatment plans, and prescriptions.
+- Record follow-up dates.
+
+### 5. Laboratory Management
+- Maintain laboratory test information.
+- Create lab orders associated with appointments.
+- Track sample collection and test result information.
+
+### 6. Billing and Payment Management
+- Maintain patient invoices.
+- Manage invoice line items.
+- Track payment records and outstanding balances.
+- Support invoice status and waiver-related information.
+
+## Security Implementation
+
+The project uses Salesforce security features, including:
+
+- Organization-Wide Defaults (OWD).
+- Permission Sets for Front Desk and Clinical Staff access.
+- Object-level permissions.
+- Field-Level Security (FLS).
+- Role Hierarchy.
+- Sharing Rules.
+- Field History Tracking.
+
+These configurations are intended to provide appropriate access to hospital information while protecting sensitive patient and clinical data.
+
+## Automation
+
+The project includes Salesforce Flow automation for:
+
+- Appointment booking status updates.
+- Appointment no-show checking.
+- Consultation follow-up task creation.
+- Lab order sample status initialization.
+- Automatic invoice generation (currently pending successful testing).
+
+## Apex Implementation – Double Booking Prevention
+
+An Apex class named `AppointmentBookingHandler` and an Apex trigger named `AppointmentBookingTrigger` are implemented to prevent overlapping appointments for the same doctor.
+
+The logic checks the doctor, appointment date, start time, and end time before allowing an appointment to be saved.
+
+### Apex Test Results
+
+The test class `AppointmentBookingHandlerTest` covers:
+
+- Overlapping appointment rejection.
+- Non-overlapping appointment acceptance.
+
+**Latest verified test result:** 2 tests passed, 0 failures.
+
+## Reports and Dashboard
+
+The project includes the following reports:
+
+1. MediBook Appointment Summary
+2. MediBook Doctor Workload Report
+3. MediBook Lab Orders Report
+4. MediBook Pending Invoices Report
+5. MediBook Payment & Revenue Report
+
+Dashboard: **MediBook Hospital Management Dashboard**
+
+The dashboard provides an overview of appointment status, doctor workload, payments, pending invoices, and laboratory order status.
+
+## Project Screenshots
+
+Screenshots are stored in the `screen shots` folder.
+
+### Data Model
+![MediBook Data Model](screen%20shots/Data%20Model.png)
+
+### Security Configuration
+![MediBook Security Configuration](screen%20shots/Security%20Screen%20shot.png)
+
+Additional screenshots of Apex tests, automation, reports, and dashboards can be added as the project evidence is completed.
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+MediBook360/
+│
+├── force-app/
+│   └── main/default/
+│       ├── classes/
+│       ├── triggers/
+│       ├── objects/
+│       ├── layouts/
+│       ├── flows/
+│       └── permissionsets/
+│
+├── config/
+├── manifest/
+├── scripts/
+├── screen shots/
+├── .gitignore
+├── sfdx-project.json
+└── README.md
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Setup and Deployment
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### Prerequisites
 
-## Get Started
+- Salesforce Developer Org.
+- Salesforce CLI.
+- Visual Studio Code.
+- Salesforce Extension Pack.
+- Git.
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### Steps
 
-## Common Salesforce CLI Commands
+1. Clone the repository:
 
-Here are common CLI commands that you'll use the most:
+```bash
+git clone https://github.com/pallavigolla/MediBook-360.git
+```
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+2. Open the project folder in Visual Studio Code.
 
-## Use Agentforce Vibes to Build Lightning Apps
+3. Authorize your Salesforce org:
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+```bash
+sf org login web --alias MediBook360
+```
 
-## Additional Resources
+4. Deploy project metadata:
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+```bash
+sf project deploy start --source-dir force-app/main/default --target-org MediBook360
+```
 
+5. Run the Apex test class:
+
+```bash
+sf apex run test --class-names AppointmentBookingHandlerTest --target-org MediBook360 --result-format human --wait 10
+```
+
+## GitHub Repository
+
+[https://github.com/pallavigolla/MediBook-360](https://github.com/pallavigolla/MediBook-360)
+
+## Project Documentation
+
+- Problem Statement: `MediBook_360_Problem_Statement.docx`
+- Implementation Documentation: To be added.
+- Project Demo: To be added.
+
+## Future Enhancements
+
+- Complete and test automatic invoice generation.
+- Improve appointment availability validation.
+- Add patient and doctor notification capabilities.
+- Integrate laboratory result imports.
+- Enhance management dashboards.
+- Add additional user acceptance and security testing.
+
+## Author
+
+**Pallavi Golla**
+
+Salesforce Project: MediBook 360
+
+**Project Domain:** Healthcare Management System
