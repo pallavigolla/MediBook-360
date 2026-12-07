@@ -262,3 +262,6 @@ sf apex run test --class-names AppointmentBookingHandlerTest --target-org MediBo
 Salesforce Project: MediBook 360
 
 **Project Domain:** Healthcare Management System
+## 📄 Project Documentation
+
+[View MediBook 360 Project Documentation](https://docs.google.com/document/d/1IzhdQnScMCnKMBBwi_PBFeKyklOpy-b3Ot9g0u-lnzM/edit?tab=t.0)
